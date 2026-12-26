@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Contact - Vikas D. portfolio"><title>Contact | Vikas D.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<header class="site-header"><nav class="nav container" aria-label="Primary navigation">
+<a class="brand" href="index.html"><span class="brand-mark">V</span><span>Vikas D.</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+<div class="nav-links"><a class="nav-link " href="index.html">Home</a><a class="nav-link " href="about.html">About</a><a class="nav-link " href="biodata.html">Bio-data</a><a class="nav-link " href="resume.html">Resume</a><a class="nav-link " href="education.html">Education</a><a class="nav-link " href="skills.html">Skills</a><a class="nav-link " href="projects.html">Projects</a><a class="nav-link active" href="contact.html">Contact</a></div></nav></header><main><section class="section page-top"><div class="container"><div class="section-heading"><p class="section-kicker">Let's connect</p><h2>Get In <span>Touch</span></h2></div><div class="contact-layout"><div class="contact-intro"><h3>Have a project or idea?</h3><p>I'm interested in learning, collaboration, and opportunities to build practical software solutions.</p><a class="contact-github" href="https://github.com/Vikasviki04" target="_blank" rel="noopener"><span class="github-icon">GH</span><span><small>GitHub</small><strong>github.com/Vikasviki04</strong></span></a></div><div class="contact-form"><h3>Send Me a Message</h3><p class="hero-description">Fill in the details below. Gmail will open with your message ready to send.</p>
+<form id="contactForm">
+<div class="form-row">
+<div class="form-field"><label for="senderName">Your Name</label><input id="senderName" name="name" type="text" placeholder="Enter your name" required maxlength="100"></div>
+<div class="form-field"><label for="senderEmail">Your Email</label><input id="senderEmail" name="email" type="email" placeholder="name@example.com" required maxlength="150"></div>
+</div>
+<div class="form-field"><label for="messageTopic">Topic</label><input id="messageTopic" name="topic" type="text" placeholder="What is this regarding?" required maxlength="150"></div>
+<div class="form-field"><label for="messageDescription">Description</label><textarea id="messageDescription" name="description" rows="6" placeholder="Write your message here..." required maxlength="5000"></textarea></div>
+<button class="button button-primary form-submit" type="submit">Send Message ↗</button>
+<p class="form-note">This opens Gmail with the message addressed to vikasdvikas04@gmail.com. Review it and press Send in Gmail.</p>
+</form><p id="contactStatus" class="form-note" role="status" aria-live="polite"></p></div></div></div></section></main><footer class="footer"><div class="container footer-main">
+<div><a class="brand footer-brand" href="index.html"><span class="brand-mark">V</span><span>Vikas D.</span></a><p>Computer Science Engineering Student.</p></div>
+<div class="footer-links"><strong>Explore</strong><a href="about.html">About</a><a href="biodata.html">Bio-data</a><a href="resume.html">Resume</a><a href="projects.html">Projects</a></div>
+<div class="footer-links"><strong>Connect</strong><a href="contact.html">Contact</a><a href="https://github.com/Vikasviki04" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="container footer-bottom"><p>© <span id="year"></span> Vikas D. All rights reserved.</p><a class="back-to-top" href="#">↑</a></div></footer><script>
+document.getElementById('contactForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  if (!this.reportValidity()) return;
+  const name = document.getElementById('senderName').value.trim();
+  const email = document.getElementById('senderEmail').value.trim();
+  const topic = document.getElementById('messageTopic').value.trim();
+  const description = document.getElementById('messageDescription').value.trim();
+  const subject = `[Portfolio Contact] ${topic}`;
+  const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${description}`;
+  const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent('vikasdvikas04@gmail.com') + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  document.getElementById('contactStatus').textContent = 'Gmail opened in a new tab. Please press Send in Gmail to deliver your message.';
+});
+</script><script src="js/script.js"></script></body></html>
